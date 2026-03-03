@@ -9,23 +9,42 @@
 - 🔴 Pendiente · 🟡 En progreso · 🟢 Completado
 
 | Módulo | Estado | Ficheros |
-|--------|--------|---------|
-| 01 · Concurrencia Moderna | 🟡 En progreso | `Modules/01_Concurrency/` |
-| 02 · Swift Language Internals | 🔴 Pendiente | `Modules/02_Language/` |
-| 03 · SwiftUI Avanzado | 🔴 Pendiente | `Modules/03_SwiftUI/` |
-| 04 · SwiftData | 🔴 Pendiente | `Modules/04_SwiftData/` |
-| 05 · Combine | 🔴 Pendiente | `Modules/05_Combine/` |
-| 06 · Networking | 🔴 Pendiente | `Modules/06_Networking/` |
-| 07 · Arquitectura | 🔴 Pendiente | `Modules/07_Architecture/` |
-| 08 · Testing | 🔴 Pendiente | `Modules/08_Testing/` |
-| 09 · Performance & Debug | 🔴 Pendiente | `Modules/09_Performance/` |
+|--------|--------|----------|
+| 01 · Swift Type System | 🟡 En progreso | `Modules/01_TypeSystem/` |
+| 02 · Concurrencia Moderna | 🟡 En progreso | `Modules/02_Concurrency/` |
+| 03 · Protocolos & Generics | 🔴 Pendiente | `Modules/03_ProtocolsGenerics/` |
+| 04 · SwiftUI Avanzado | 🔴 Pendiente | `Modules/04_SwiftUI/` |
+| 05 · SwiftData | 🔴 Pendiente | `Modules/05_SwiftData/` |
+| 06 · Combine | 🔴 Pendiente | `Modules/06_Combine/` |
+| 07 · Networking | 🔴 Pendiente | `Modules/07_Networking/` |
+| 08 · Arquitectura | 🔴 Pendiente | `Modules/08_Architecture/` |
+| 09 · Testing | 🔴 Pendiente | `Modules/09_Testing/` |
+| 10 · Performance & Debug | 🔴 Pendiente | `Modules/10_Performance/` |
 
 ---
 
-## Módulo 01 · Concurrencia Moderna
+## Módulo 01 · Swift Type System
+> La base de todo. Sin esto no puedes razonar sobre memoria, concurrencia ni arquitectura.
+> Pregunta garantizada en cualquier entrevista: "¿cuándo usas struct vs class?"
+
+- [ ] `01_StructVsClass.swift` — Value vs reference semantics · stack vs heap · cuándo usar cada uno
+- [ ] `02_ARC.swift` — Retain/release · ciclos de retención · weak vs unowned · deinit
+- [ ] `03_Enums.swift` — Enums avanzados · associated values · raw values · indirect · pattern matching
+- [ ] `04_CopyOnWrite.swift` — Cómo funciona COW · implementarlo desde cero · isKnownUniquelyReferenced
+
+**Preguntas clave de entrevista:**
+- ¿Dónde vive un struct en memoria? ¿Y una class?
+- ¿Qué es copy-on-write y qué tipos de Swift lo usan?
+- ¿Cuándo usarías `weak` vs `unowned`?
+- ¿Por qué un struct no puede tener retain cycles?
+- ¿Puede un struct estar en el heap? ¿Cuándo?
+
+---
+
+## Módulo 02 · Concurrencia Moderna
 > Área más evaluada en entrevistas senior. Cambios radicales de GCD → Swift 6.
 
-- [ ] `01_AsyncAwait.swift` — Suspension points · cooperative thread pool · ejecución secuencial por defecto
+- [ ] `01_AsyncAwait.swift` — Suspension points · cooperative thread pool · secuencial por defecto ✅
 - [ ] `02_Tasks.swift` — Task.init vs Task.detached · herencia de actor · prioridades · task locals
 - [ ] `03_TaskCancellation.swift` — Cancelación cooperativa · checkCancellation · withTaskCancellationHandler
 - [ ] `04_Actors.swift` — Actor isolation · @MainActor · actor reentrancy (trampa clásica)
@@ -42,31 +61,31 @@
 
 ---
 
-## Módulo 02 · Swift Language Internals
-> "Explícame cómo funciona ARC" — pregunta garantizada en cualquier entrevista senior.
+## Módulo 03 · Protocolos & Generics
+> Donde Swift se diferencia de otros lenguajes. PAT y `some` vs `any` son preguntas frecuentes.
 
-- [ ] `01_ValueVsReference.swift` — Stack vs heap · copy-on-write · cuándo usar struct vs class
-- [ ] `02_ARC.swift` — Retain/release · retain cycles · weak vs unowned · cuándo usar cada uno
-- [ ] `03_Protocols.swift` — Protocol witnesses · associated types · PAT · existentials (any) vs generics (some)
-- [ ] `04_Generics.swift` — Generics avanzados · where clauses · primary associated types · type erasure
-- [ ] `05_PropertyWrappers.swift` — Implementar property wrappers desde cero · @State por dentro
+- [ ] `01_Protocols.swift` — Protocol witnesses · default implementations · protocol composition
+- [ ] `02_AssociatedTypes.swift` — Associated types · PAT (Protocol with Associated Types) · type erasure
+- [ ] `03_SomeVsAny.swift` — Opaque types (some) vs Existentials (any) · rendimiento · cuándo cada uno
+- [ ] `04_Generics.swift` — Generics · where clauses · primary associated types · conditional conformance
+- [ ] `05_PropertyWrappers.swift` — Implementar desde cero · @State por dentro · projected value
 - [ ] `06_ResultBuilders.swift` — ViewBuilder · result builders custom · cómo funciona SwiftUI body
-- [ ] `07_Macros.swift` — Swift macros · @Observable por dentro · cuándo crear macros custom
+- [ ] `07_Macros.swift` — Swift macros · @Observable por dentro · attached vs freestanding
 
 **Preguntas clave:**
-- ¿Qué es copy-on-write y cómo lo implementarías?
+- ¿Qué es un protocol witness table?
 - ¿Cuándo usas `any Protocol` vs `some Protocol`?
 - ¿Qué problema resuelven los generics que los protocolos solos no resuelven?
-- ¿Cómo funciona @Observable internamente?
+- ¿Cómo implementarías type erasure sin AnyView?
 
 ---
 
-## Módulo 03 · SwiftUI Avanzado
+## Módulo 04 · SwiftUI Avanzado
 > No basta con hacer vistas. Un senior sabe cómo el diff engine de SwiftUI funciona.
 
-- [ ] `01_ViewIdentity.swift` — Identidad estructural vs explícita · cómo SwiftUI decide qué re-renderizar
+- [ ] `01_ViewIdentity.swift` — Identidad estructural vs explícita · cuándo SwiftUI destruye vs actualiza
 - [ ] `02_StateAndBinding.swift` — @State · @Binding · @Environment · @Bindable · por qué son property wrappers
-- [ ] `03_Observable.swift` — @Observable vs ObservableObject · cómo observation tracking funciona
+- [ ] `03_Observable.swift` — @Observable vs ObservableObject · cómo funciona el observation tracking
 - [ ] `04_Layout.swift` — Layout protocol · ViewThatFits · containerRelativeFrame · GeometryReader
 - [ ] `05_Navigation.swift` — NavigationStack · NavigationPath · programmatic navigation · deep links
 - [ ] `06_Performance.swift` — Equatable views · draw regions · qué re-renderiza y por qué
@@ -74,16 +93,16 @@
 
 **Preguntas clave:**
 - ¿Cuándo se recrea una View vs cuándo se actualiza?
-- ¿Por qué `AnyView` es problemático para performance?
+- ¿Por qué `AnyView` perjudica el rendimiento?
 - ¿Qué diferencia hay entre @State y @Observable?
-- ¿Cómo evitarías renders innecesarios en una lista grande?
+- ¿Cómo evitarías renders innecesarios en una lista de 10.000 elementos?
 
 ---
 
-## Módulo 04 · SwiftData
+## Módulo 05 · SwiftData
 > Reemplaza CoreData. Un senior debe saber ambos y explicar cuándo migrar.
 
-- [ ] `01_Model.swift` — @Model · @Attribute · @Relationship · cómo funciona la macro
+- [ ] `01_Model.swift` — @Model · @Attribute · @Relationship · cómo funciona la macro por dentro
 - [ ] `02_Context.swift` — ModelContainer · ModelContext · autosave · contexts en background
 - [ ] `03_Queries.swift` — @Query · FetchDescriptor · Predicate · SortDescriptor
 - [ ] `04_Migrations.swift` — VersionedSchema · SchemaMigrationPlan · migraciones ligeras vs pesadas
@@ -91,8 +110,8 @@
 
 ---
 
-## Módulo 05 · Combine
-> Muchos proyectos aún usan Combine. Un senior debe leerlo y entenderlo aunque prefiera async/await.
+## Módulo 06 · Combine
+> Muchos proyectos aún usan Combine. Un senior debe leerlo aunque prefiera async/await.
 
 - [ ] `01_Publishers.swift` — Publisher · Subscriber · operadores esenciales
 - [ ] `02_Operators.swift` — map · flatMap · combineLatest · merge · switchToLatest
@@ -101,7 +120,7 @@
 
 ---
 
-## Módulo 06 · Networking
+## Módulo 07 · Networking
 > URLSession async/await · Codable avanzado · manejo de errores en red.
 
 - [ ] `01_URLSession.swift` — URLSession con async/await · data(from:) · download · upload
@@ -111,7 +130,7 @@
 
 ---
 
-## Módulo 07 · Arquitectura
+## Módulo 08 · Arquitectura
 > El senior no solo escribe código — diseña sistemas mantenibles.
 
 - [ ] `01_MVVM.swift` — MVVM moderno con @Observable · separación de responsabilidades
@@ -121,17 +140,17 @@
 
 ---
 
-## Módulo 08 · Testing
+## Módulo 09 · Testing
 > Un senior que no sabe testear no es senior.
 
 - [ ] `01_SwiftTesting.swift` — @Test · @Suite · #expect · #require · diferencias con XCTest
 - [ ] `02_AsyncTesting.swift` — Testear código async · confirmaciones · timeouts
 - [ ] `03_Mocking.swift` — Mocking con protocolos vs closures · sin frameworks
-- [ ] `04_UITesting.swift` — XCUITest · accesibilidad para tests
+- [ ] `04_UITesting.swift` — XCUITest · accesibilidad como base de tests
 
 ---
 
-## Módulo 09 · Performance & Debug
+## Módulo 10 · Performance & Debug
 > Instruments es el arma secreta del senior. Saber leer un trace es diferenciador.
 
 - [ ] `01_Instruments.swift` — Time Profiler · Allocations · Leaks · cómo leer resultados
@@ -143,4 +162,4 @@
 
 ## Recursos de referencia
 - `THEORY.md` — Qué · Cómo · Por qué · Cuándo (referencia rápida)
-- `INTERVIEWS.md` — Preguntas reales de entrevista con respuestas técnicas detalladas _(próximamente)_
+- `INTERVIEWS.md` — Preguntas reales con respuestas técnicas detalladas _(próximamente)_
