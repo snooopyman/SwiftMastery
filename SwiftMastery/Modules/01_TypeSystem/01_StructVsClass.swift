@@ -23,7 +23,7 @@ import Foundation
 // Cada variable tiene su PROPIA copia independiente del dato.
 //
 //   ┌──────────┐        ┌──────────┐
-//   │ pointA   │  ≠≠≠  │ pointB   │   ← copias independientes
+//   │ pointA   │  ≠≠≠   │ pointB   │   ← copias independientes
 //   │ x=1, y=2 │        │ x=99,y=2 │
 //   └──────────┘        └──────────┘
 //
@@ -143,8 +143,7 @@ func demoMutability() {
 
 // ¿POR QUÉ este comportamiento?
 // `let` para structs: el VALOR no puede cambiar (la copia en stack está "congelada")
-// `let` para clases: la DIRECCIÓN de memoria no puede cambiar, pero el objeto en esa
-//                    dirección sí puede mutar.
+// `let` para clases: la DIRECCIÓN de memoria no puede cambiar, pero el objeto en esa dirección sí puede mutar.
 // Esta asimetría es una fuente frecuente de bugs en código heredado.
 
 
@@ -215,114 +214,101 @@ func demoMutating() {
 
 // =============================================================================
 // MARK: - E J E R C I C I O S
+// Namespace: enum StructClass — evita conflictos de nombre entre módulos
+// Uso: StructClass.ej1(), StructClass.ej2(), etc.
 // =============================================================================
 
+enum StructClass {
 
-// MARK: EJERCICIO 1 — ⭐ Predice el output
-// ¿Qué imprime este código? ¿Por qué?
+    // MARK: EJ 1 — ⭐ Predice el output
+    // ¿Qué imprime? ¿Por qué?
 
-struct Config {
-    var timeout: Int = 30
-}
+    struct Config { var timeout: Int = 30 }
 
-func ejercicio1() {
-    var config = Config()
-    var copy = config
-    copy.timeout = 60
+    static func ej1() {
+        var config = Config()
+        var copy = config
+        copy.timeout = 60
 
-    print("original:", config.timeout)
-    print("copia:   ", copy.timeout)
-}
-
-
-// MARK: EJERCICIO 2 — ⭐⭐ Mutabilidad de clase
-// ¿Qué imprime? ¿Por qué es diferente al ejercicio anterior?
-
-class Session {
-    var timeout: Int = 30
-}
-
-func ejercicio2() {
-    let session = Session()
-    let alias = session
-    alias.timeout = 60
-
-    print("session:", session.timeout)
-    print("alias:  ", alias.timeout)
-}
-
-
-// MARK: EJERCICIO 3 — ⭐⭐ let vs var con struct
-// ¿Cuáles de estas líneas compilan y cuáles no? Explica por qué en cada caso.
-
-func ejercicio3() {
-    let s1 = Point(x: 1, y: 2)
-    var s2 = Point(x: 1, y: 2)
-    let r1 = PointRef(x: 1, y: 2)
-
-    // Línea A:
-    // s1.x = 10
-
-    // Línea B:
-    s2.x = 10
-
-    // Línea C:
-    r1.x = 10
-
-    // Línea D:
-    // r1 = PointRef(x: 5, y: 5)
-
-    print(s2.x, r1.x)
-}
-
-
-// MARK: EJERCICIO 4 — ⭐⭐⭐ La trampa del struct en clase
-// Pregunta: ¿Son realmente independientes address1 y address2?
-// Pista: piensa dónde vive Address cuando es propiedad de User.
-
-struct Address {
-    var street: String
-}
-
-class User {
-    var address: Address
-
-    init(street: String) {
-        self.address = Address(street: street)
-    }
-}
-
-func ejercicio4() {
-    let user1 = User(street: "Calle Mayor")
-    let user2 = user1                    // ← ¿qué se copia aquí?
-
-    user2.address.street = "Gran Vía"
-
-    print("user1:", user1.address.street)
-    print("user2:", user2.address.street)
-}
-
-
-// MARK: EJERCICIO 5 — ⭐⭐⭐⭐ Senior: struct en el heap
-// Pregunta: ¿El struct `point` en este código vive en el stack o en el heap?
-// Explica el razonamiento.
-
-func makeCounter() -> () -> Int {
-    var point = Point(x: 0, y: 0)   // ← struct
-
-    let closure: () -> Int = {
-        point.x += 1                 // ← captura point
-        return Int(point.x)
+        print("original:", config.timeout)
+        print("copia:   ", copy.timeout)
     }
 
-    return closure
-}
 
-func ejercicio5() {
-    let counter = makeCounter()
-    print(counter())  // 1
-    print(counter())  // 2
-    print(counter())  // 3
+    // MARK: EJ 2 — ⭐⭐ Mutabilidad de clase
+    // ¿Qué imprime? ¿Por qué es diferente al ejercicio anterior?
+    // Pista: session es `let` — ¿da error de compilación al mutar alias?
+
+    class Session { var timeout: Int = 30 }
+
+    static func ej2() {
+        let session = Session()
+        let alias = session
+        alias.timeout = 60
+
+        print("session:", session.timeout)
+        print("alias:  ", alias.timeout)
+    }
+
+
+    // MARK: EJ 3 — ⭐⭐ let vs var con struct y class
+    // ¿Cuáles de estas líneas compilan y cuáles no? Explica por qué en cada caso.
+
+    static func ej3() {
+        let s1 = Point(x: 1, y: 2)
+        var s2 = Point(x: 1, y: 2)
+        let r1 = PointRef(x: 1, y: 2)
+
+        // Línea A: s1.x = 10
+        // Línea B: s2.x = 10
+        // Línea C: r1.x = 10
+        // Línea D: r1 = PointRef(x: 5, y: 5)
+
+        _ = s1; s2.x = 10; r1.x = 10
+        print(s2.x, r1.x)
+    }
+
+
+    // MARK: EJ 4 — ⭐⭐⭐ La trampa del struct dentro de una clase
+    // ¿Qué imprimen user1 y user2? ¿Son realmente independientes?
+    // Pista: piensa dónde vive Address cuando es propiedad de User.
+
+    struct Address { var street: String }
+
+    class User {
+        var address: Address
+        init(street: String) { self.address = Address(street: street) }
+    }
+
+    static func ej4() {
+        let user1 = User(street: "Calle Mayor")
+        let user2 = user1                    // ← ¿qué se copia aquí?
+
+        user2.address.street = "Gran Vía"
+
+        print("user1:", user1.address.street)
+        print("user2:", user2.address.street)
+    }
+
+
+    // MARK: EJ 5 — ⭐⭐⭐⭐ Senior: ¿dónde vive este struct?
+    // `point` es un struct — ¿está en el stack o en el heap? ¿Por qué?
+
+    static func ej5() {
+        let counter = makeCounter()
+        print(counter())  // ?
+        print(counter())  // ?
+        print(counter())  // ?
+    }
+
+    private static func makeCounter() -> () -> Int {
+        var point = Point(x: 0, y: 0)   // ← struct
+        return {
+            point.x += 1
+            return Int(point.x)
+        }
+    }
+
 }
 
 

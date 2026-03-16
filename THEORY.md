@@ -4,7 +4,35 @@
 
 ---
 
-## 01 · Concurrencia
+## 01 · Swift Type System
+
+### struct (Value type)
+
+| | |
+|---|---|
+| **Qué** | Tipo por valor: cada asignación crea una copia independiente |
+| **Cómo** | Vive normalmente en el **stack** (rápido, sin ARC). Excepción: si lo captura una closure que escapa o es propiedad de una clase, puede ir al heap |
+| **Por qué** | Elimina bugs de estado compartido. Thread-safe por naturaleza (sin ARC = sin race conditions en el contador de referencias) |
+| **Cuándo** | Por defecto. Modelos de datos, configuración, respuestas de API, cualquier cosa sin identidad ni herencia |
+| **Código** | `Modules/01_TypeSystem/01_StructVsClass.swift` |
+
+### class (Reference type)
+
+| | |
+|---|---|
+| **Qué** | Tipo por referencia: las variables guardan un puntero. Copiar la variable copia el puntero, no el objeto |
+| **Cómo** | Vive en el **heap**. Gestionado por ARC (retain/release que el compilador inserta automáticamente) |
+| **Por qué** | Cuando varios sitios necesitan compartir y ver el mismo estado (identidad), o cuando necesitas herencia |
+| **Cuándo** | ViewModels, singletons, interop con UIKit/ObjC, tipos que necesiten `deinit` para liberar recursos externos |
+
+**Trampas de entrevista:**
+- `let` en una clase NO hace el objeto inmutable — solo congela el puntero
+- Un struct dentro de una clase no te da value semantics — vive en el heap del objeto contenedor
+- Un struct puede ir al heap (si lo captura una closure que escapa, o es propiedad de una clase)
+
+---
+
+## 02 · Concurrencia
 
 ### async / await
 
